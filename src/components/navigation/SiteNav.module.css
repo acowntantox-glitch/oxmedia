@@ -129,10 +129,19 @@
   padding: 0;
   border: 0;
   border-radius: var(--r);
-  background: var(--blue);
-  color: #fff;
+  /* Outline square: a thin outline in the text colour, like the site's ghost buttons */
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+  color: var(--ink);
   cursor: pointer;
-  transition: background-color .3s var(--std), box-shadow .3s var(--std);
+  transition: color .3s var(--std);
+}
+
+/* Tap area of at least 44 × 44px, even where the button is drawn at 40px (phones) */
+.menuBtn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 /* Two bars that cross into an X when the menu is open */
@@ -161,11 +170,10 @@
   transform: rotate(-45deg);
 }
 
-/* Over the hero reel or the open menu: outlined white, like the "Let’s talk" button there */
+/* Over the hero reel or the open menu: the outline turns white */
 .onvid .menuBtn,
 .menuOpen .menuBtn {
-  background: transparent;
-  box-shadow: inset 0 0 0 1.5px #fff;
+  color: #fff;
 }
 
 /* The nav sits above the open menu: no glass, white logo */
@@ -271,5 +279,51 @@
 
   .menu {
     display: flex;
+  }
+}
+
+/* Phones: a smaller button and calmer menu type (tablets keep the larger sizes above) */
+@media (max-width: 640px) {
+  .menuBtn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .menuBtn::after {
+    inset: -2px;
+  }
+
+  .menuBtn span {
+    left: 12px;
+    right: 12px;
+    height: 1.5px;
+  }
+
+  .menuBtn span:first-child {
+    transform: translateY(-3.5px);
+  }
+
+  .menuBtn span:last-child {
+    transform: translateY(3.5px);
+  }
+
+  .menu {
+    padding-top: calc(40px + 28px + 4vh);
+  }
+
+  .menuLinks a {
+    padding: 12px 0;
+    font-size: 24px;
+    letter-spacing: -.025em;
+  }
+
+  .menuFoot {
+    font-size: 14px;
+  }
+
+  .menuFoot :global(.btn) {
+    min-height: 42px;
+    padding: 0 18px;
+    font-size: 14px;
   }
 }
