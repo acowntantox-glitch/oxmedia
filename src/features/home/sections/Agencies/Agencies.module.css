@@ -1,0 +1,231 @@
+/* prototype: #agencies (.ag, .ag-head, .ag-list, .ag-it …) — values verbatim, light theme */
+
+.ag {
+  background: var(--card);
+  --ln: color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+/* ---------- Intro ---------- */
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: end;
+  margin-bottom: clamp(24px, 2.5vw, 32px);
+}
+
+.head h2 {
+  font-size: clamp(41px, 6vw, 72px);
+  font-weight: 700;
+  line-height: .95;
+  letter-spacing: -.055em;
+}
+
+.head p {
+  max-width: 28rem;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+/* ---------- List ---------- */
+
+.list {
+  border-top: 1px solid var(--ln);
+}
+
+.it {
+  border-bottom: 1px solid var(--ln);
+  transition: background .3s var(--std);
+}
+
+.it:hover {
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+}
+
+/* The whole row toggles the panel */
+.row {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1.25fr) minmax(0, .75fr) 3.25rem;
+  gap: 8px 24px;
+  align-items: start;
+  padding: 16px 4px 16px 20px;
+  cursor: pointer;
+}
+
+.n {
+  padding-top: 16px;
+  font: 700 12px var(--ff-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.nm {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  line-height: 1;
+  margin: 0;
+  font: 500 clamp(27px, 3.4vw, 48px) / 1 var(--ff-display);
+  letter-spacing: -.04em;
+}
+
+.nm svg {
+  height: .72em;
+  width: auto;
+  flex: none;
+  fill: currentColor;
+  color: var(--blue);
+}
+
+.tg {
+  margin-top: 8px;
+  font-weight: 600;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.35;
+}
+
+.sv {
+  font-size: 14px;
+  line-height: 1.4;
+  /* Prototype: 55% (4.24:1). 58% is the smallest step that meets WCAG AA for 14px text (4.69:1). */
+  color: color-mix(in srgb, var(--ink) 58%, transparent);
+}
+
+/* +/− button */
+.bt {
+  width: 44px;
+  height: 44px;
+  margin-top: 8px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background .3s var(--std),
+    color .3s var(--std),
+    border-color .3s var(--std);
+}
+
+.bt svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.it:hover .bt,
+.open .bt {
+  background: var(--ink);
+  color: var(--card);
+  border-color: var(--ink);
+}
+
+/* + becomes − when open */
+.open .v {
+  display: none;
+}
+
+/* ---------- Panel: grows from 0fr to 1fr ---------- */
+
+.pn {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .5s ease-out;
+}
+
+.open .pn {
+  grid-template-rows: 1fr;
+}
+
+.pn > div {
+  overflow: hidden;
+}
+
+.in {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 0 24px;
+  padding: 0 16px 32px 20px;
+}
+
+.in > div {
+  grid-column: 2;
+  max-width: 42rem;
+}
+
+.in p {
+  font-size: clamp(18px, 1.5vw, 20px);
+  line-height: 1.6;
+}
+
+.go {
+  margin-top: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border: 1px solid var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  transition:
+    background .3s var(--std),
+    color .3s var(--std);
+}
+
+.go:hover {
+  background: var(--ink);
+  color: var(--card);
+}
+
+.go svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1000px) {
+  .head {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .row {
+    grid-template-columns: 2rem minmax(0, 1fr) 3rem;
+    gap: 8px 16px;
+    padding-left: 12px;
+  }
+
+  .n {
+    padding-top: 12px;
+  }
+
+  .sv {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .bt {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    margin-top: 4px;
+  }
+
+  .in {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0 16px;
+    padding-left: 12px;
+  }
+}

@@ -1,0 +1,26 @@
+/* prototype: .mq-track / .cl-row and @keyframes mq */
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-duration) linear infinite;
+}
+
+.reverse {
+  animation-direction: reverse;
+}
+
+/* Two identical runs side by side; -50% of the track = exactly one run */
+.run {
+  display: flex;
+  flex: none;
+}
+
+:global([data-marquee-pause]:hover) .track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}

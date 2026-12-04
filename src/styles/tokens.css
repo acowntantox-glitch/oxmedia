@@ -1,0 +1,78 @@
+/*
+ * OX Media design tokens — extracted 1:1 from the prototype (prototype of ox/index.html).
+ * Do not approximate: change a value here only when the brand changes.
+ *
+ * Single light theme (decision: no dark mode). The prototype wrote several colours as
+ * `light-dark(light, dark)`; only the LIGHT value is used — when porting prototype CSS,
+ * replace every `light-dark(a, b)` with `a`.
+ *
+ * Breakpoints (max-width, as authored in the prototype — kept exact rather than normalised):
+ *   520 · 640 · 700 · 760/761 · 767 · 800 · 860 · 900 · 1000
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Surface and text */
+  --bg: #F3F4F9;
+  --ink: #0A0D2C;
+  --mute: rgba(10, 13, 44, .62);
+  --line: rgba(10, 13, 44, .14);
+  --card: #fff;
+
+  /* Brand colours */
+  --blue: #1926B2;
+  --blue2: #2B3AD8;
+  --peri: #C9CEFF;
+  --deep: #0E1680;
+  --night: #070A2A;
+
+  /* Blueprint grid lines (About) */
+  --bp: #5B67F5;
+
+  /* Hero panel glow (radial gradient stops) */
+  --glow-1: #3D4BEA;
+  --glow-2: #1926B2;
+  --glow-3: #0E1680;
+
+  /* Contact form — always rendered light */
+  --form-ink: #0A0D2C;
+  --form-mute: #5A5F85;
+  --form-hint: #9AA0C4; /* decorative field numbers */
+  /* Form labels at rest. Prototype used #9AA0C4 (2.56:1); darkened along the same hue for WCAG AA (4.56:1). */
+  --form-label: #6F7496;
+  --form-rule: #D5D8EC;
+  --form-bad: #C4231A;
+  --form-good: #16884B;
+  --icon-hover: #E6E8F6;
+  --live: #7CF0B0;
+
+  /*
+   * Keyboard focus ring. Brand blue on light backgrounds (9.75:1 on paper); blue contexts
+   * (.blue bands, FAQ answer panel, nav over the hero reel) switch it back to the prototype's
+   * periwinkle (7.01:1 on blue). Prototype used periwinkle everywhere (~1.4:1 on light = WCAG fail).
+   */
+  --focus: var(--blue);
+
+  /* Shape */
+  --r: 0px;
+
+  /* Typography — families come from next/font (see src/app/fonts.ts) */
+  --ff-display: var(--font-sora), var(--font-inter), sans-serif;
+  --ff-body: var(--font-inter), system-ui, sans-serif;
+
+  /* Layout */
+  --wrap: 1320px;
+  --gutter: max(5vw, 18px);
+  --nav-gutter: max(4vw, 16px);
+  --band-y: clamp(48px, 5.5vw, 80px);
+
+  /* Motion */
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --std: cubic-bezier(.4, 0, .2, 1);
+  --wipe: cubic-bezier(.77, 0, .18, 1);
+
+  /* Brand assets used as CSS masks (so the logo can take any colour via currentColor) */
+  --logo-img: url("/brand/logo-white.png");
+  --word-img: url("/brand/wordmark-white.png");
+}

@@ -1,0 +1,57 @@
+/*
+ * Global stylesheet entry.
+ *
+ * Tailwind v4 is loaded WITHOUT Preflight (no `@import "tailwindcss"`): the prototype's own
+ * reset in base.css is the source of truth, and Preflight would change its rendering.
+ * Utilities remain available for layout in new components and future pages.
+ */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "../styles/tokens.css";
+@import "../styles/base.css" layer(base);
+@import "../styles/components.css" layer(components);
+@import "../styles/reveal.css";
+
+/*
+ * Expose the brand tokens to Tailwind and drop Tailwind's default palette/fonts/eases/radii,
+ * so utilities can only use OX values (e.g. `bg-blue`, `text-mute`, `font-display`, `ease-brand`).
+ */
+@theme {
+  --color-*: initial;
+  --font-*: initial;
+  --ease-*: initial;
+  --radius-*: initial;
+  --breakpoint-*: initial;
+
+  /* min-width counterparts of the prototype's main max-width breakpoints (700 / 900 / 1000) */
+  --breakpoint-md: 701px;
+  --breakpoint-lg: 901px;
+  --breakpoint-xl: 1001px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-blue: var(--blue);
+  --color-blue-2: var(--blue2);
+  --color-peri: var(--peri);
+  --color-deep: var(--deep);
+  --color-night: var(--night);
+  --color-white: #fff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-display: var(--ff-display);
+  --font-body: var(--ff-body);
+
+  --ease-brand: var(--ease);
+  --ease-std: var(--std);
+
+  --radius-brand: var(--r);
+}

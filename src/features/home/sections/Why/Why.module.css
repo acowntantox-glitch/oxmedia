@@ -1,0 +1,70 @@
+/* prototype: #why (.why, .big, .cols3) — values verbatim */
+
+.why {
+  background: var(--blue);
+  color: #fff;
+  min-height: 36svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mute {
+  color: rgba(255, 255, 255, .72);
+}
+
+/* Label row: the heading takes the label's own type; white hairline */
+.label {
+  margin-bottom: clamp(24px, 2.2vw, 32px);
+}
+
+.label i {
+  background: rgba(255, 255, 255, .3);
+}
+
+.labelHeading {
+  all: unset;
+}
+
+/* Scroll-lit statement */
+.big {
+  font: 500 clamp(36px, 5.4vw, 76px) / .95 var(--ff-display);
+  letter-spacing: -.055em;
+  max-width: 18ch;
+}
+
+.w {
+  opacity: .18;
+}
+
+.hi {
+  color: var(--peri);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w {
+    opacity: 1 !important;
+  }
+}
+
+/* Three supporting points */
+.cols3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 48px);
+  margin-top: clamp(28px, 2.8vw, 40px);
+}
+
+.cols3 > div {
+  border-top: 2px solid rgba(255, 255, 255, .85);
+  padding-top: 18px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+@media (max-width: 800px) {
+  .cols3 {
+    grid-template-columns: 1fr;
+  }
+}

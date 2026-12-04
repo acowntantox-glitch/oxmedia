@@ -1,0 +1,28 @@
+/* prototype: .ag-head — values verbatim */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: end;
+  margin-bottom: clamp(24px, 2.5vw, 32px);
+}
+
+.head h2 {
+  font-size: clamp(41px, 6vw, 72px);
+  font-weight: 700;
+  line-height: .95;
+  letter-spacing: -.055em;
+}
+
+.head p {
+  max-width: 28rem;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+@media (max-width: 1000px) {
+  .head {
+    grid-template-columns: 1fr;
+  }
+}

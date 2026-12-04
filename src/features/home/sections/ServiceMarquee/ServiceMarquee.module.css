@@ -1,0 +1,27 @@
+/* prototype: .mq — values verbatim */
+.mq {
+  position: relative; /* contains the screen-reader list */
+  background: var(--blue);
+  color: #fff;
+  overflow: hidden;
+  padding: 26px 0;
+  border-block: 1px solid rgba(255, 255, 255, .12);
+}
+
+/* Each item carries its own trailing space (padding-right) so the loop has no seam */
+.item {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding-right: 30px;
+  font: 600 clamp(24px, 3vw, 40px) / 1 var(--ff-display);
+  letter-spacing: -.03em;
+  white-space: nowrap;
+}
+
+.mark {
+  width: 34px;
+  height: 22px;
+  flex: none;
+  opacity: .55;
+}

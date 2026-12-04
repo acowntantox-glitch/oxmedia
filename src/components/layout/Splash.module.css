@@ -1,0 +1,63 @@
+/* prototype: #splash — values verbatim */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--blue);
+  display: grid;
+  place-items: center;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path .95s var(--wipe);
+}
+
+.out {
+  clip-path: inset(0 0 100% 0);
+}
+
+:global(html.no-splash) .splash {
+  display: none;
+}
+
+.box {
+  width: min(300px, 56vw);
+  display: grid;
+  gap: 22px;
+  color: #fff;
+}
+
+.box svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.t {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tileIn .8s var(--ease) both;
+  animation-delay: calc(var(--i) * 85ms + .15s);
+}
+
+.word {
+  width: 100%;
+  animation: up .7s var(--ease) .85s both;
+}
+
+@keyframes tileIn {
+  from {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) rotate(90deg) scale(.4);
+  }
+}
+
+@keyframes up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash {
+    display: none;
+  }
+}

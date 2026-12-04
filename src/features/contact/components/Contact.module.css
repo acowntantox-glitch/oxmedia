@@ -1,0 +1,353 @@
+/* prototype: #contact (.ct, .c-acts, .c-act, .c-clock, .c-form, .fc, .msg, .c-ft, .c-go) — values verbatim */
+
+/* The prototype's 28px bottom padding sits below the footer, which continues this band (SiteFooter). */
+.contact {
+  padding-bottom: 0;
+}
+
+.ct {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 96px);
+}
+
+.ct h2 {
+  font-size: clamp(56px, 9vw, 128px);
+  letter-spacing: -.06em;
+}
+
+.intro {
+  margin-top: 20px;
+  font-size: 19px;
+  max-width: 440px;
+}
+
+/* ---------- Quick actions ---------- */
+
+.acts {
+  display: grid;
+  gap: 10px;
+  margin-top: 32px;
+}
+
+.act {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 20px;
+  border-radius: var(--r);
+  background: rgba(255, 255, 255, .08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+  transition:
+    background .4s var(--std),
+    color .4s var(--std),
+    transform .5s var(--ease);
+}
+
+.act:hover,
+.act:focus-visible {
+  background: #fff;
+  color: var(--blue);
+  transform: translateX(6px);
+}
+
+.ic {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r);
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, .14);
+  transition: background .4s var(--std);
+}
+
+.act:hover .ic,
+.act:focus-visible .ic {
+  background: var(--icon-hover);
+}
+
+.ic svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.act small {
+  display: block;
+  font-size: 13px;
+  opacity: .7;
+}
+
+.act b {
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.act :global(.arr) {
+  font-size: 18px;
+}
+
+/* ---------- Live Dubai clock ---------- */
+
+.clock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  font-size: 14px;
+  opacity: .85;
+}
+
+.clock i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--live);
+  animation: ping 2s infinite;
+}
+
+/* Off-screen: pause the pulse (box-shadow animation recalculates style every frame). */
+.clock[data-offscreen] i {
+  animation-play-state: paused;
+}
+
+@keyframes ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(124, 240, 176, .6);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px rgba(124, 240, 176, 0);
+  }
+}
+
+/* ---------- Quick-note form (always light) ---------- */
+
+.form {
+  background: #fff;
+  color: var(--form-ink);
+  color-scheme: light;
+  border-radius: var(--r);
+  padding: clamp(24px, 3vw, 36px);
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+
+.form h3 {
+  font-size: 26px;
+}
+
+.formSub {
+  color: var(--form-mute);
+  margin-top: 4px;
+}
+
+/* White form inside the blue band: light background again, so the blue focus ring */
+.form {
+  --focus: var(--blue);
+}
+
+.form :focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Editorial underline fields: big Sora type, numbered, line draws blue on focus */
+.fc {
+  position: relative;
+  padding-top: 18px;
+}
+
+.fc input,
+.fc textarea {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 32px 12px 0;
+  font: 500 20px / 1.35 var(--ff-display);
+  letter-spacing: -.02em;
+  color: var(--form-ink);
+  border-bottom: 1.5px solid var(--form-rule);
+}
+
+.fc textarea {
+  min-height: 84px;
+  resize: none;
+  white-space: pre-wrap;
+}
+
+.fc label {
+  position: absolute;
+  left: 0;
+  top: 28px;
+  font: 500 20px var(--ff-display);
+  letter-spacing: -.02em;
+  color: var(--form-label);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform .4s var(--ease), color .3s;
+}
+
+.fc :is(input, textarea):is(:focus, :not(:placeholder-shown)) + label {
+  transform: translateY(-22px) scale(.62);
+  color: var(--blue);
+}
+
+.fc::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .55s var(--ease);
+}
+
+.fc:focus-within::after {
+  transform: none;
+}
+
+.bad input,
+.bad textarea {
+  border-color: var(--form-bad);
+}
+
+.n {
+  position: absolute;
+  right: 0;
+  top: 28px;
+  font: 600 12px var(--ff-body);
+  color: var(--form-hint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Status line: only opens when there is something to say */
+.msg {
+  font-size: 14px;
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: 10px;
+  transition: grid-template-rows .35s var(--ease);
+}
+
+.msg > span {
+  overflow: hidden;
+}
+
+.on {
+  grid-template-rows: 1fr;
+}
+
+.msgBad {
+  color: var(--form-bad);
+}
+
+.msgGood {
+  color: var(--form-good);
+}
+
+/* NEW: "Sending…" (the prototype had no in-flight state) — uses the form's existing muted colour */
+.msgInfo {
+  color: var(--form-mute);
+}
+
+.ft {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.fine {
+  font-size: 13px;
+  color: var(--form-mute);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.fine svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Round send button: rotates on hover, becomes a green tick when sent */
+.go {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--blue);
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background .3s var(--std), transform .5s var(--ease);
+}
+
+.go:hover {
+  background: var(--blue2);
+  transform: rotate(-45deg);
+}
+
+.go svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ck {
+  display: none;
+}
+
+.done {
+  background: var(--form-good);
+  transform: none;
+}
+
+.done .ar2 {
+  display: none;
+}
+
+.done .ck {
+  display: block;
+}
+
+/* NEW: in-flight state — cannot be pressed again; dimmed, no hover rotation */
+.go:disabled {
+  cursor: progress;
+  opacity: .7;
+  transform: none;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .ct {
+    grid-template-columns: 1fr;
+  }
+}

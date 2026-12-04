@@ -1,0 +1,120 @@
+/* prototype: nav — values verbatim */
+
+/* --hp (0–1) follows how far the hero panel has grown; registered so it can be used in calc() */
+@property --hp {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.nav {
+  --hp: 0;
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 14px var(--nav-gutter);
+  /* glass background melts away as the reel grows */
+  background: color-mix(in srgb, var(--bg) calc(78% * (1 - var(--hp))), transparent);
+  /* Write only the standard property: given both, the CSS compiler (Lightning CSS) keeps just
+     -webkit-backdrop-filter, which Chrome ignores. It adds the prefix itself where needed. */
+  backdrop-filter: blur(calc(14px * (1 - var(--hp))));
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s;
+}
+
+.scrolled {
+  border-color: var(--line);
+}
+
+.nav :global(.logo) {
+  color: var(--blue);
+  transform: scale(calc(1 + var(--hp) * .25));
+  transform-origin: left center;
+}
+
+/* links fade out while the reel takes over */
+.links {
+  opacity: calc(1 - var(--hp) * 1.6);
+}
+
+.vidhide .links {
+  visibility: hidden;
+}
+
+/* over the blue reel: white logo and an outlined white CTA */
+.onvid {
+  --focus: var(--peri); /* over the blue reel */
+  color: #fff;
+  border-color: transparent;
+}
+
+.onvid :global(.logo) {
+  color: #fff;
+}
+
+.onvid :global(.btn-blue) {
+  background: transparent;
+  color: #fff;
+  box-shadow: inset 0 0 0 1.5px #fff;
+}
+
+.onvid :global(.btn-blue)::before {
+  background: #fff;
+}
+
+.onvid :global(.btn-blue):hover,
+.onvid :global(.btn-blue):focus-visible {
+  color: var(--blue);
+}
+
+.links {
+  display: flex;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.links a {
+  position: relative;
+  display: block;
+  padding: 10px 2px;
+  margin: 0 12px;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+.links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .45s var(--ease);
+}
+
+.links a:hover::after,
+.links a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (max-width: 900px) {
+  .links {
+    display: none;
+  }
+}
+
+.nr {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

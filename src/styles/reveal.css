@@ -1,0 +1,28 @@
+/*
+ * Scroll reveal (driven by <RevealObserver/>; stagger with style="--i:n").
+ * Revealed state is the data-revealed attribute (prototype: .in class) — see RevealObserver.
+ *
+ * Deliberately NOT inside a cascade layer: as in the prototype, these rules must win over a
+ * section's own opacity/transform by specificity (e.g. the contact clock's .85 opacity is
+ * overridden to 1 once revealed). Unlayered CSS Module rules would otherwise always beat a layer.
+ */
+
+html.js .rv {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity .8s ease-out calc(var(--i, 0) * 70ms),
+    transform .9s var(--ease) calc(var(--i, 0) * 70ms);
+}
+
+html.js .rv[data-revealed] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .rv {
+    opacity: 1;
+    transform: none;
+  }
+}

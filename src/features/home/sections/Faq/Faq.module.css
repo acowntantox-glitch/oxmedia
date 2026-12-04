@@ -1,0 +1,150 @@
+/* prototype: #faq (.fq, .fq-list, .fq-bar, .fq-q, .fq-pn, .fq-wm, .fq-c) — values verbatim, light theme */
+
+/* Split view: questions | answer panel */
+.fq {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: start;
+}
+
+/* ---------- Question list ---------- */
+
+.list {
+  position: relative;
+  display: grid;
+  gap: 2px;
+}
+
+/* Sliding marker (position/height set from the selected question) */
+.bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  border-radius: var(--r);
+  background: var(--blue);
+  transition: transform .55s var(--ease), height .55s var(--ease);
+}
+
+.q {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  padding: 16px 16px 16px 22px;
+  border-radius: var(--r);
+  font: 600 clamp(17px, 1.5vw, 19px) / 1.3 var(--ff-display);
+  letter-spacing: -.015em;
+  color: var(--mute);
+  transition: color .3s var(--std), background .3s var(--std);
+}
+
+.q:hover {
+  color: var(--ink);
+}
+
+.q[aria-selected="true"] {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--blue) 9%, transparent);
+}
+
+.q:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
+/* ---------- Answer panel ---------- */
+
+.pn {
+  --focus: var(--peri); /* blue panel: periwinkle focus ring */
+  position: relative;
+  overflow: hidden;
+  background: var(--blue);
+  color: #fff;
+  border-radius: var(--r);
+  padding: clamp(24px, 3vw, 40px);
+  min-height: 320px;
+  display: grid;
+  align-content: space-between;
+  gap: 28px;
+}
+
+/* OX watermark, turns 90° per question */
+.wm {
+  position: absolute;
+  right: -40px;
+  bottom: -60px;
+  width: 260px;
+  fill: #fff;
+  opacity: .12;
+  transition: transform .8s var(--ease);
+}
+
+/*
+ * All answers share one grid cell, so the panel always has the height of the longest answer
+ * at the current width (prototype measured this in JS). Only the active answer is visible.
+ */
+.answers {
+  position: relative;
+  display: grid;
+}
+
+.answer {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 16px;
+}
+
+.idle {
+  visibility: hidden;
+}
+
+.k {
+  font: 600 13px var(--ff-body);
+  opacity: .7;
+  font-variant-numeric: tabular-nums;
+}
+
+.answer h3 {
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+
+.answer p {
+  font-size: 17px;
+  opacity: .88;
+  max-width: 46ch;
+}
+
+/* Answer entrance when switching questions */
+.in {
+  animation: fqIn .6s var(--ease) both;
+}
+
+@keyframes fqIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.cta {
+  position: relative;
+  justify-self: start;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (min-width: 761px) {
+  .pn {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+@media (max-width: 760px) {
+  .fq {
+    grid-template-columns: 1fr;
+  }
+}
