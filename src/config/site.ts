@@ -37,6 +37,7 @@ export const siteConfig = {
     { label: "Home", href: "/#top" },
     { label: "Agencies", href: "/#agencies" },
     { label: "About us", href: "/#about" },
+    { label: "Pricing", href: "/pricing" },
     { label: "FAQ", href: "/#faq" },
     { label: "Contact", href: "/#contact" },
   ] satisfies NavItem[],
@@ -55,6 +56,7 @@ export const siteConfig = {
     explore: [
       { label: "Agencies", href: "/#agencies" },
       { label: "About us", href: "/#about" },
+      { label: "Pricing", href: "/pricing" },
       { label: "FAQ", href: "/#faq" },
       { label: "Contact", href: "/#contact" },
     ] satisfies NavItem[],

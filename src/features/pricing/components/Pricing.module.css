@@ -1,0 +1,189 @@
+/*
+ * Pricing page. No prototype section exists for it: built from the approved "Plan cards" layout,
+ * using only OX tokens and the shared classes (.band .wrap .head .blue .btn .sec-label .rv).
+ */
+
+/* Clear the fixed nav: there is no hero on this page. */
+.top {
+  padding-top: calc(var(--band-y) + 72px);
+}
+
+/* Intro: large two-line title, supporting text beside it (same values as .ag-head) */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
+  gap: clamp(24px, 5vw, 80px);
+  align-items: end;
+  margin-bottom: clamp(28px, 3vw, 44px);
+}
+
+.head h1 {
+  margin: 0;
+  font-size: clamp(41px, 6vw, 72px);
+  font-weight: 700;
+  line-height: .95;
+  letter-spacing: -.055em;
+}
+
+.head p {
+  max-width: 28rem;
+  margin: 0;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+/* Term switch */
+.toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.toggle button {
+  min-height: 46px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--r);
+  background: transparent;
+  color: var(--ink);
+  font: 600 15px var(--ff-body);
+  cursor: pointer;
+  transition: background-color .3s var(--std), color .3s var(--std);
+}
+
+.toggle button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* Plan cards */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(24px, 2.4vw, 32px);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+/* Module rules beat the layered shared .blue class, so the featured colours are set here. */
+.featured {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+/* Top-right corner, out of the flow, so the featured card's content lines up with the others */
+.tag {
+  position: absolute;
+  top: clamp(24px, 2.4vw, 32px);
+  right: clamp(24px, 2.4vw, 32px);
+  padding: 4px 10px;
+  background: var(--peri);
+  color: var(--deep);
+  font: 600 13px var(--ff-body);
+}
+
+.name {
+  font-size: clamp(26px, 2.4vw, 32px);
+  font-weight: 700;
+}
+
+.audience {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  opacity: .8;
+  /* Two lines on every card, so the prices line up across the row */
+  min-height: 3em;
+}
+
+.price {
+  margin: 6px 0 0;
+  font: 700 clamp(32px, 3.4vw, 44px) / 1 var(--ff-display);
+  letter-spacing: -.04em;
+}
+
+/* The amount never breaks; "/ month" may drop to the next line in a narrow card */
+.amount {
+  white-space: nowrap;
+}
+
+.price small {
+  white-space: nowrap;
+  font: 500 15px var(--ff-body);
+  letter-spacing: 0;
+  opacity: .75;
+}
+
+.term {
+  margin: -4px 0 0;
+  min-height: 1.5em;
+  font-size: 14px;
+  opacity: .7;
+}
+
+.features {
+  display: grid;
+  gap: 10px;
+  margin: 6px 0 0;
+  padding: 18px 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.featured .features {
+  border-color: rgba(255, 255, 255, .28);
+}
+
+.features li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.features li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: .5em;
+  width: 9px;
+  height: 9px;
+  background: var(--blue);
+}
+
+.featured .features li::before {
+  background: var(--peri);
+}
+
+.cta {
+  justify-content: center;
+  margin-top: auto;
+}
+
+.addons {
+  margin: 20px 0 0;
+  font-size: 14px;
+}
+
+@media (max-width: 1000px) {
+  .head {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

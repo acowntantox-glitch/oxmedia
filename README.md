@@ -94,3 +94,9 @@ followed by `npm start`. Before going live:
 ## License
 
 Proprietary. © OX Media. All rights reserved.
+
+## Github updates 
+
+git add .
+git commit -m "Describe your changes"
+git push
