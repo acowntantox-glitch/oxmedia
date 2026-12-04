@@ -42,6 +42,12 @@ export const siteConfig = {
     { label: "Contact", href: "/#contact" },
   ] satisfies NavItem[],
 
+  /** Nav call to action (desktop button; inside the menu on phones and tablets). */
+  navCta: { label: "Let’s talk", href: "/#contact" } satisfies NavItem,
+
+  /** Mobile menu button labels (screen readers). */
+  menu: { open: "Open menu", close: "Close menu", label: "Site menu" },
+
   /**
    * Placeholders in the prototype — real profile URLs still to be supplied.
    * While href is null the footer shows the name without a link (no broken "#" links).

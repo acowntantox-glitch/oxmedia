@@ -118,3 +118,158 @@
   align-items: center;
   gap: 10px;
 }
+
+/* ---------- Mobile menu (up to 900px, where the links are hidden) ---------- */
+
+.menuBtn {
+  display: none;
+  position: relative;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r);
+  background: var(--blue);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color .3s var(--std), box-shadow .3s var(--std);
+}
+
+/* Two bars that cross into an X when the menu is open */
+.menuBtn span {
+  position: absolute;
+  left: 13px;
+  right: 13px;
+  height: 2px;
+  background: currentColor;
+  transition: transform .45s var(--ease);
+}
+
+.menuBtn span:first-child {
+  transform: translateY(-4px);
+}
+
+.menuBtn span:last-child {
+  transform: translateY(4px);
+}
+
+.menuBtn[aria-expanded="true"] span:first-child {
+  transform: rotate(45deg);
+}
+
+.menuBtn[aria-expanded="true"] span:last-child {
+  transform: rotate(-45deg);
+}
+
+/* Over the hero reel or the open menu: outlined white, like the "Let’s talk" button there */
+.onvid .menuBtn,
+.menuOpen .menuBtn {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px #fff;
+}
+
+/* The nav sits above the open menu: no glass, white logo */
+.nav.menuOpen {
+  --focus: var(--peri);
+  color: #fff;
+  background: transparent;
+  backdrop-filter: none;
+  border-color: transparent;
+}
+
+.menuOpen :global(.logo) {
+  color: #fff;
+}
+
+.menu {
+  --focus: var(--peri);
+  position: fixed;
+  inset: 0;
+  z-index: 49; /* under the nav, so its logo and close button stay on top */
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: calc(46px + 28px + 6vh) var(--gutter) max(32px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: var(--blue);
+  color: #fff;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .35s var(--std), visibility 0s .35s;
+}
+
+.menu[data-open] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity .35s var(--std);
+}
+
+.menuLinks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menuLinks li {
+  border-bottom: 1px solid rgba(255, 255, 255, .22);
+}
+
+.menuLinks a {
+  display: block;
+  padding: 14px 0;
+  font: 600 clamp(30px, 8vw, 44px) / 1.1 var(--ff-display);
+  letter-spacing: -.035em;
+}
+
+.menuFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  font-weight: 500;
+}
+
+/* Links and footer rise in one after another */
+.menuLinks li,
+.menuFoot {
+  transform: translateY(18px);
+  opacity: 0;
+  transition: transform .6s var(--ease), opacity .4s var(--std);
+}
+
+.menu[data-open] .menuLinks li,
+.menu[data-open] .menuFoot {
+  transform: none;
+  opacity: 1;
+  transition-delay: calc(80ms + var(--i) * 45ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menuLinks li,
+  .menuFoot,
+  .menuBtn span {
+    transition: none;
+  }
+
+  .menuLinks li,
+  .menuFoot {
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .talk {
+    display: none;
+  }
+
+  .menuBtn {
+    display: block;
+  }
+
+  .menu {
+    display: flex;
+  }
+}
